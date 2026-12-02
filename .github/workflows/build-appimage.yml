@@ -1,0 +1,46 @@
+name: Build Voicebox AppImage
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Get the source code
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential curl file git \
+            libssl-dev libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev librsvg2-dev patchelf
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install just
+        run: cargo install just
+
+      - name: Set up Voicebox
+        run: just setup
+
+      - name: Build Voicebox
+        run: just build
+
+      - name: Upload AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: voicebox-appimage
+          path: tauri/src-tauri/target/release/bundle/appimage/*.AppImage
+          if-no-files-found: error
