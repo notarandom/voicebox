@@ -16,7 +16,8 @@ jobs:
           sudo apt-get install -y \
             build-essential curl file git \
             libssl-dev libwebkit2gtk-4.1-dev \
-            libayatana-appindicator3-dev librsvg2-dev patchelf
+            libayatana-appindicator3-dev librsvg2-dev patchelf \
+            libasound2-dev
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
